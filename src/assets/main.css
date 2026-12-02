@@ -1,35 +1,68 @@
 @import './base.css';
 
+:root {
+  --color-accent: #f08c00;
+  --color-gold: #e8b931;
+  --color-gold-bg: #fffaeb;
+  --color-gold-text: #b7791f;
+  --color-card: #ffffff;
+  --color-muted: rgba(60, 60, 60, 0.6);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-gold: #a3812a;
+    --color-gold-bg: #2a2416;
+    --color-gold-text: #f2c94c;
+    --color-card: var(--vt-c-black-soft);
+    --color-muted: rgba(235, 235, 235, 0.5);
+  }
+}
+
+body {
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP',
+    'Yu Gothic UI', Meiryo, sans-serif;
+}
+
 #app {
-  max-width: 1280px;
+  max-width: 1100px;
   margin: 0 auto;
-  padding: 2rem;
-  font-weight: normal;
+  padding: 1rem 1rem 4rem;
 }
 
-a,
-.green {
+a {
   text-decoration: none;
-  color: hsla(160, 100%, 37%, 1);
-  transition: 0.4s;
-  padding: 3px;
+  color: var(--color-accent);
 }
 
-@media (hover: hover) {
-  a:hover {
-    background-color: hsla(160, 100%, 37%, 0.2);
-  }
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
 }
 
-@media (min-width: 1024px) {
-  body {
-    display: flex;
-    place-items: center;
-  }
+button,
+select,
+input:not([type='file']),
+textarea {
+  border: 1px solid var(--color-border-hover);
+  border-radius: 8px;
+  background: var(--color-card);
+  padding: 0.45rem 0.8rem;
+}
 
-  #app {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    padding: 0 2rem;
-  }
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+textarea {
+  resize: vertical;
 }

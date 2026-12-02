@@ -16,7 +16,15 @@ const router = createRouter({
       name: 'AchievementDetail',
       component: AchievementDetail,
     },
+    { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
+
+  // 戻るときは元のスクロール位置へ、それ以外はページの先頭へ
+  scrollBehavior(to, from, savedPosition) {
+    if (savedPosition) return savedPosition
+    if (to.path === from.path) return false
+    return { top: 0 }
+  },
 })
 
 export default router

@@ -1,44 +1,45 @@
-# vue-project
+# 実績解除
 
-This template should help get you started developing with Vue 3 in Vite.
+人生でやってみたいことを「実績」として記録するアプリです（Vue 3 + Vite）。
+1500個以上の実績を、達成した日・写真・メモと一緒に記録できます。
 
-## Recommended IDE Setup
-
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
-
-## Recommended Browser Setup
-
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
+## 使い方
 
 ```sh
 npm install
+npm run dev       # 開発サーバー
+npm run build     # 本番ビルド
+npm run check:data  # 実績データの件数・重複チェック
 ```
 
-### Compile and Hot-Reload for Development
+## しくみ
 
-```sh
-npm run dev
+| 場所 | 内容 |
+| --- | --- |
+| `src/data/achievements/` | 実績データ（カテゴリごとに1ファイル） |
+| `src/data/achievements/index.ts` | カテゴリ一覧・レア度の名前・全実績のまとめ |
+| `src/stores/achievementStore.ts` | 解除記録の保存（IndexedDB）とバックアップ |
+| `src/utils/image.ts` | 写真の縮小 |
+| `src/views/AchievementsView.vue` | 一覧（進捗・絞り込み・検索） |
+| `src/views/AchievementDetail.vue` | 詳細（日付・写真・メモの記録） |
+
+### 実績を追加する
+
+カテゴリのファイル（例: `src/data/achievements/travel.ts`）の配列に足すだけです。
+
+```ts
+'一人旅をする',                    // レア度1（ブロンズ）
+['富士山に登る', 3],               // レア度を指定（1〜4）
+['富士山に登る', 3, '説明文'],      // 説明つき
+...tiers('本を累計{n}冊読む', [10, 100], [1, 3]),  // 段階シリーズ
 ```
 
-### Compile and Minify for Production
+- IDは「カテゴリ＋名前」から自動で作られるので、並び順を変えても記録はずれません。
+- **名前を変えるとIDが変わり、その実績の記録は見えなくなります。** 名前を直すときは注意してください。
+- 追加したら `npm run check:data` で重複がないか確認できます。
 
-```sh
-npm run build
-```
+### データの保存
 
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-npm run lint
-```
+記録はブラウザの IndexedDB に保存され、サーバーには送られません。
+写真は長辺1280pxのJPEGに縮小して保存します。
+ブラウザのデータを消すと記録も消えるため、一覧画面の下にある「バックアップを書き出す」でJSONファイルに保存できます。
